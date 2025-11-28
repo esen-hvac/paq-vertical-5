@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paquete Vertical 5 Ton</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="title-bar">
+    <h1>Paquete Vertical 5 Ton</h1>
+    <div style="display:flex; align-items:center; gap:20px;">
+      <div class="logo"><img src="esen-logo.jpg" alt="ESEN Logo" /></div>
+      <div class="connection-status">
+        <div class="conn-dot" id="conn-dot"></div>
+        <div class="conn-text" id="conn-text">Conectando...</div>
+      </div>
+      <div class="alarm-icons">
+        <div class="alarm-icon fire"   id="alarm-fire"   title="Detección de gas / fuego">FUEGO</div>
+        <div class="alarm-icon power"  id="alarm-power"  title="Falla de energía">ENERGÍA</div>
+        <div class="alarm-icon flow"   id="alarm-flow"   title="Falta de flujo de aire">FLUJO</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <nav><ul>
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="#">Configuración</a></li>
+        <li><a href="#">Parámetros</a></li>
+        <li><a href="#">Alarmas</a></li>
+        <li><a href="#">Histórico</a></li>
+        <li><a href="#">Ayuda</a></li>
+      </ul></nav>
+    </aside>
+
+    <main class="main-area">
+      <div class="image-left">
+        <div class="image-card">
+          <img src="paquete-vertical.png" alt="Paquete Vertical 5 Ton">
+
+          <div class="control-start-box">
+            <button class="onoff-btn" id="startStopBtn" data-state="0"><span class="text">Arrancar</span></button>
+          </div>
+
+          <div class="control-mode-box">
+            <div class="label">Modo De Control</div>
+            <button class="cycle-btn" id="cycleBtn">
+              <span class="num" id="modeNum">1</span>
+              <span class="text" id="modeText">Cooling</span>
+            </button>
+          </div>
+
+          <div class="control-reset-box">
+            <button class="reset-btn" id="resetBtn"><span>Reset Alarma</span></button>
+          </div>
+
+          <div class="system-status-box">
+            <div class="system-led" id="system-led"></div>
+            <div class="system-label" id="system-label">Apagado</div>
+          </div>
+
+          <!-- SETPOINT  -->
+          <div class="setpoint-box">
+            <div class="setpoint-label">Set Point</div>
+            <div class="setpoint-controls">
+              <button id="sp-minus">-</button>
+              <span id="sp-value">22.0</span>°C
+              <button id="sp-plus">+</button>
+            </div>
+          </div>
+
+          <div class="center-animations">
+            <div class="fan-spin off" id="fan1"><div class="blades"></div></div>
+            <div class="comp-square off" id="comp1"><span class="comp-label">C1</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="indicators-right">
+        <div class="indicator"><div class="label">Temp. Retorno</div><div class="value" id="val-tempRet">-- °C</div></div>
+        <div class="indicator"><div class="label">Set Point</div><div class="value" id="val-setpoint">22.0 °C</div></div>
+        <div class="indicator"><div class="label">Temp. Inyección</div><div class="value" id="val-tempIny">-- °C</div></div>
+        <div class="indicator"><div class="label">Humedad Retorno</div><div class="value" id="val-humeRet">-- %</div></div>
+        <div class="indicator"><div class="label">Temp. Exterior</div><div class="value" id="val-tempExt">-- °C</div></div>
+        <div class="indicator"><div class="label">Humedad Exterior</div><div class="value" id="val-humeExt">-- %</div></div>
+        <div class="indicator"><div class="label">Alta Presión Comp.</div><div class="value" id="val-APComp">-- PSI</div></div>
+        <div class="indicator"><div class="label">Compuerta Ext</div><div class="value" id="val-damperExt">-- %</div></div>
+        <div class="indicator"><div class="label">Ventilador</div><div class="value" id="val-ventilador">OFF</div></div>
+        <div class="indicator"><div class="label">Compresor</div><div class="value" id="val-compresor">OFF</div></div>
+        <div class="indicator"><div class="label">Motor Cond</div><div class="value" id="val-motorCond">OFF</div></div>
+        <div class="indicator"><div class="label">Resistencia</div><div class="value" id="val-resistencia">OFF</div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/mqtt@4/dist/mqtt.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
